@@ -14,6 +14,7 @@ from sqlmodel import Session, select
 from app.db import JobDescription, Resume, Scan
 from app.ingestion.jd import fetch_jd
 from app.ingestion.resume import parse_resume
+from app.scoring.diagnostics import diagnose
 from app.scoring.extract import extract_terms
 from app.scoring.scorer import score
 from app.scoring.taxonomy import default_taxonomy
@@ -88,16 +89,25 @@ def create_app(engine) -> FastAPI:
             raise HTTPException(404, "resume or jd not found")
         result = score(resume.parsed_text, jd.raw_text, TAXO)
         alignment = [asdict(a) for a in result.alignment]
+
+        sections = json.loads(resume.sections or "{}")
+        diag = diagnose(resume.parsed_text, sections, jd_title=jd.title)
+        subscores = {
+            **result.subscores,
+            **{cat: d["score"] for cat, d in diag.items()},
+        }
+        issues = {cat: d["issues"] for cat, d in diag.items()}
+
         scan = Scan(resume_id=resume.id, jd_id=jd.id, title=jd.title,
                     match_rate=result.match_rate,
-                    subscores=json.dumps(result.subscores),
+                    subscores=json.dumps(subscores),
                     term_alignment=json.dumps(alignment))
         session.add(scan)
         session.commit()
         session.refresh(scan)
         return {"scan_id": scan.id, "match_rate": result.match_rate,
-                "subscores": result.subscores, "term_alignment": alignment,
-                "issues": []}
+                "subscores": subscores, "term_alignment": alignment,
+                "issues": issues}
 
     @app.get("/api/history")
     def history(session: Session = Depends(get_session)):

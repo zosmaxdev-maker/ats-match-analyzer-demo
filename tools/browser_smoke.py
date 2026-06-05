@@ -70,6 +70,10 @@ def main():
             body = page.inner_text("body")
             assert "Match Rate" in body, "Match Rate label missing"
             assert "✕" in body, "expected at least one missing-term marker"
+            for label in ["Hard Skills", "Soft Skills", "Searchability",
+                          "Formatting", "Recruiter Tips"]:
+                assert label in body, f"sub-score '{label}' missing"
+            assert "issue" in body, "expected an 'issues to fix' count"
             gauge = page.locator("span").filter(has_text="%").first.inner_text()
             print(f"Browser smoke OK — gauge shows {gauge}; skills table + ✕ markers present.")
 

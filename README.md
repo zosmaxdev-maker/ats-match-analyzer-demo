@@ -10,7 +10,7 @@ Local-first personal tool: score one résumé against one job description and se
 | **M2** | Ingestion: PDF/DOCX résumé parsing + section map; JD from Greenhouse/Lever/Ashby JSON + HTML strip | ✅ done |
 | **M3** | API + persistence: FastAPI (resume/jd/scan/history) + SQLite via SQLModel | ✅ done |
 | **M4** | Frontend: match-rate gauge, sub-score bars, skills table, highlighted skills | ✅ done |
-| M5 | Diagnostics: formatting / searchability / recruiter rule checks | ⬜ |
+| **M5** | Diagnostics: searchability / formatting / recruiter rule checks → "issues to fix" | ✅ done |
 | M6 | (stretch) honest suggest mode | ⬜ |
 
 Built test-first (red → green → refactor).
@@ -76,6 +76,18 @@ npm test                                        # 23 Vitest unit/component tests
 ```bash
 python tools/browser_smoke.py
 ```
+
+## M5 — Diagnostics
+
+![M5 five sub-scores](docs/screenshots/m5_ui.png)
+
+Rule-based checks (`app/scoring/diagnostics.py`) feed the three non-keyword sub-scores, each failing rule = one "issue to fix" (spec §7):
+
+- **Searchability** — email in header, standard EXPERIENCE/EDUCATION/SKILLS sections present.
+- **Formatting** — multi-column/table (tab) layout, non-standard bullet characters.
+- **Recruiter Tips** — no first-person pronouns, quantified results present, JD job title appears.
+
+`/api/scan` now returns all five sub-scores plus an `issues` map grouped by category. Transparent: every issue is a named failing rule, not a magic number.
 
 ## Develop
 

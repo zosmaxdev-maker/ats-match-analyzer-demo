@@ -89,6 +89,23 @@ def test_history_and_reload(client):
     assert "match_rate" in reloaded
 
 
+def test_scan_includes_diagnostic_subscores_and_issues(client):
+    jd_id = client.post("/api/jd", json={
+        "text": "Senior Engineer role. Python and Kafka.", "title": "Senior Engineer",
+    }).json()["jd_id"]
+    resume_id = client.post("/api/resume", files={
+        "file": ("r.docx", _docx_bytes(), "application/octet-stream"),
+    }).json()["resume_id"]
+    body = client.post("/api/scan", json={"resume_id": resume_id, "jd_id": jd_id}).json()
+
+    # all five sub-scores present (spec §7)
+    assert {"hard_skills", "soft_skills", "searchability", "formatting",
+            "recruiter_tips"} <= set(body["subscores"])
+    # issues grouped per diagnostic category, each a list
+    assert set(body["issues"]) == {"searchability", "formatting", "recruiter_tips"}
+    assert all(isinstance(v, list) for v in body["issues"].values())
+
+
 def test_scan_missing_ids_404(client):
     r = client.post("/api/scan", json={"resume_id": 999, "jd_id": 999})
     assert r.status_code == 404

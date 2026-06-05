@@ -1,15 +1,16 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { MatchGauge } from "./components/MatchGauge";
 import { SubScoreBar } from "./components/SubScoreBar";
 import { SkillsTable } from "./components/SkillsTable";
 import { HighlightedSkills } from "./components/HighlightedSkills";
+import { subscoreRows, type SubscoreRow } from "./lib/subscores";
 import { ingestJd, runScan, uploadResume } from "./api";
 import type { ScanResult } from "./types";
 
-const SUBSCORE_LABELS: Record<string, string> = {
-  hard_skills: "Hard Skills",
-  soft_skills: "Soft Skills",
-};
+const EMPTY_ROWS: SubscoreRow[] = [
+  { key: "hard_skills", label: "Hard Skills", percent: 0, issues: 0 },
+  { key: "soft_skills", label: "Soft Skills", percent: 0, issues: 0 },
+];
 
 export default function App() {
   const [resumeId, setResumeId] = useState<number | null>(null);
@@ -23,13 +24,7 @@ export default function App() {
 
   const canScan = resumeId !== null && jdText.trim().length > 0 && !busy;
 
-  const issuesByType = useMemo(() => {
-    const m: Record<string, number> = {};
-    for (const a of scan?.term_alignment ?? []) {
-      if (!a.matched) m[a.type] = (m[a.type] ?? 0) + 1;
-    }
-    return m;
-  }, [scan]);
+  const rows = scan ? subscoreRows(scan) : EMPTY_ROWS;
 
   async function onResume(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -66,12 +61,9 @@ export default function App() {
           </div>
 
           <div className="space-y-3">
-            {Object.entries(scan?.subscores ?? { hard_skills: 0, soft_skills: 0 }).map(
-              ([key, val]) => (
-                <SubScoreBar key={key} label={SUBSCORE_LABELS[key] ?? key}
-                  percent={val} issues={issuesByType[key === "hard_skills" ? "hard" : "soft"] ?? 0} />
-              ),
-            )}
+            {rows.map((r) => (
+              <SubScoreBar key={r.key} label={r.label} percent={r.percent} issues={r.issues} />
+            ))}
           </div>
 
           <div className="space-y-2 border-t pt-4">

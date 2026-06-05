@@ -14,5 +14,5 @@ export interface ScanResult {
   match_rate: number;
   subscores: Record<string, number>;
   term_alignment: TermAlignment[];
-  issues?: string[];
+  issues?: Record<string, string[]>;
 }
