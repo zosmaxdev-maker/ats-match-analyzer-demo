@@ -8,7 +8,7 @@ Local-first personal tool: score one résumé against one job description and se
 |---|---|---|
 | **M1** | Scoring core (CLI): normalize · taxonomy · extract · weight · scorer · gap list | ✅ done |
 | **M2** | Ingestion: PDF/DOCX résumé parsing + section map; JD from Greenhouse/Lever/Ashby JSON + HTML strip | ✅ done |
-| M3 | API + persistence: FastAPI + SQLite history | ⬜ |
+| **M3** | API + persistence: FastAPI (resume/jd/scan/history) + SQLite via SQLModel | ✅ done |
 | M4 | Frontend: match-rate gauge, sub-score bars, skills table, highlighted skills | ⬜ |
 | M5 | Diagnostics: formatting / searchability / recruiter rule checks | ⬜ |
 | M6 | (stretch) honest suggest mode | ⬜ |
@@ -41,6 +41,22 @@ Matching is exact / alias (`K8s`↔`kubernetes`) / fuzzy ≥90 (typos).
 - **Résumé**: `parse_resume(path)` → plain text + section map (HEADER/SUMMARY/EXPERIENCE/SKILLS/EDUCATION) via heading heuristics. PDF (`pdfplumber`), DOCX (`python-docx`).
 - **JD**: `parse_jd(payload, source)` for `greenhouse` / `lever` / `ashby` JSON → `{title, company, text}`, with HTML-entity decoding and tag stripping (`html_to_text`).
 - End-to-end: ingest JD JSON + résumé DOCX → detect sections → M1 scorer.
+
+## M3 — API + persistence
+
+![M3 API smoke](docs/screenshots/m3_api.png)
+
+FastAPI over SQLite (SQLModel). Run: `cd backend && PYTHONPATH=. uvicorn app.api.server:app`.
+
+| Method & path | Purpose |
+|---|---|
+| `POST /api/jd` | ingest JD by `{text}` or `{url}` (Greenhouse/Lever/Ashby auto-detected) → terms |
+| `POST /api/resume` | upload PDF/DOCX → `{resume_id, sections, text}` |
+| `POST /api/scan` | `{resume_id, jd_id}` → match_rate, subscores, term_alignment |
+| `GET /api/history` | list past scans |
+| `GET /api/scan/{id}` | reload a stored scan |
+
+Scans store `extracted_terms` / `term_alignment` as JSON snapshots, so history renders reproducibly (spec §6).
 
 ## Develop
 

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ats-backend",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd backend && PYTHONPATH=. ../.venv/bin/python -m uvicorn app.api.server:app --host 127.0.0.1 --port 8000"],
+      "port": 8000
+    }
+  ]
+}
