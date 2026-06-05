@@ -1,4 +1,4 @@
-import type { ScanResult } from "./types";
+import type { HistoryItem, ScanResult } from "./types";
 
 export interface ResumeResp {
   resume_id: number;
@@ -41,6 +41,14 @@ export async function runScan(resumeId: number, jdId: number): Promise<ScanResul
       body: JSON.stringify({ resume_id: resumeId, jd_id: jdId }),
     }),
   );
+}
+
+export async function getHistory(): Promise<HistoryItem[]> {
+  return json(await fetch("/api/history"));
+}
+
+export async function getScan(scanId: number): Promise<ScanResult> {
+  return json(await fetch(`/api/scan/${scanId}`));
 }
 
 export interface SuggestResp {

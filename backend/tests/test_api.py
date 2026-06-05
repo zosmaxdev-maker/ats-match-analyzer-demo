@@ -87,6 +87,9 @@ def test_history_and_reload(client):
     reloaded = client.get(f"/api/scan/{scan_id}").json()
     assert reloaded["scan_id"] == scan_id
     assert "match_rate" in reloaded
+    # history reload must be faithful: sub-scores + diagnostic issues persisted
+    assert "subscores" in reloaded and "issues" in reloaded
+    assert set(reloaded["issues"]) == {"searchability", "formatting", "recruiter_tips"}
 
 
 def test_scan_includes_diagnostic_subscores_and_issues(client):

@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MatchGauge } from "./components/MatchGauge";
 import { SubScoreBar } from "./components/SubScoreBar";
 import { SkillsTable } from "./components/SkillsTable";
 import { HighlightedSkills } from "./components/HighlightedSkills";
+import { HistoryPicker } from "./components/HistoryPicker";
 import { subscoreRows, type SubscoreRow } from "./lib/subscores";
-import { ingestJd, runScan, uploadResume, suggest, type SuggestResp } from "./api";
-import type { ScanResult } from "./types";
+import {
+  ingestJd, runScan, uploadResume, suggest, getHistory, getScan, type SuggestResp,
+} from "./api";
+import type { HistoryItem, ScanResult } from "./types";
 
 const EMPTY_ROWS: SubscoreRow[] = [
   { key: "hard_skills", label: "Hard Skills", percent: 0, issues: 0 },
@@ -22,6 +25,11 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>("");
   const [tips, setTips] = useState<SuggestResp | null>(null);
+  const [history, setHistory] = useState<HistoryItem[]>([]);
+
+  useEffect(() => {
+    getHistory().then(setHistory).catch(() => {});
+  }, []);
 
   const canScan = resumeId !== null && jdText.trim().length > 0 && !busy;
 
@@ -45,6 +53,16 @@ export default function App() {
       const jd = await ingestJd(jdText, "Pasted JD");
       const result = await runScan(resumeId!, jd.jd_id);
       setScan(result);
+      setTips(null);
+      getHistory().then(setHistory).catch(() => {});
+    } catch (err) { setError(String(err)); } finally { setBusy(false); }
+  }
+
+  async function onSelectHistory(scanId: number) {
+    setBusy(true); setError(""); setTips(null);
+    try {
+      setScan(await getScan(scanId));
+      setResumeText(""); // résumé text isn't stored with a scan; highlight tab will be empty
     } catch (err) { setError(String(err)); } finally { setBusy(false); }
   }
 
@@ -92,6 +110,13 @@ export default function App() {
             </button>
             {error && <p className="text-xs text-match-red">{error}</p>}
           </div>
+
+          {history.length > 0 && (
+            <div className="border-t pt-4">
+              <p className="mb-1 text-xs font-medium text-slate-500">Past scans</p>
+              <HistoryPicker items={history} onSelect={onSelectHistory} />
+            </div>
+          )}
         </aside>
 
         {/* Main panel */}

@@ -66,10 +66,14 @@ React + Vite + TypeScript + Tailwind, laid out like a Jobscan scanner: left rail
 |---|---|
 | ![M4 skills](docs/screenshots/m4_ui.png) | ![M4 highlight](docs/screenshots/m4_ui_highlight.png) |
 
+A **Past scans** dropdown (spec §9) lists prior scans from `/api/history` and reloads any one via `/api/scan/{id}` — sub-scores and diagnostic issues are persisted, so history renders faithfully.
+
 ```bash
 cd frontend && npm install && npm run dev      # proxies /api -> :8000
-npm test                                        # 23 Vitest unit/component tests
+npm test                                        # 32 Vitest unit/component tests
 ```
+
+> **Local DB:** SQLite lives at `backend/data/ats.db` (gitignored). There's no migration framework; `server.py` runs a tiny `ensure_schema()` on startup that adds any newly-added model columns to an existing DB, so an older file keeps working.
 
 **Browser smoke** (`tools/browser_smoke.py`, Playwright/Chromium): launches the real UI, uploads a résumé, pastes a JD, clicks Scan, and asserts the gauge + skills table + ✕ markers render — then captures the screenshots above. Run with both servers up:
 

@@ -6,11 +6,30 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
+from sqlalchemy import inspect, text
 from sqlmodel import Field, SQLModel
 
 
 def _now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+def ensure_schema(engine) -> None:
+    """No-framework migration for this single-user local tool: add any model
+    column missing from an existing table (nullable), so an older dev SQLite
+    file doesn't crash after the schema grows. Idempotent."""
+    insp = inspect(engine)
+    for table in SQLModel.metadata.tables.values():
+        if not insp.has_table(table.name):
+            continue
+        existing = {c["name"] for c in insp.get_columns(table.name)}
+        for col in table.columns:
+            if col.name not in existing:
+                coltype = col.type.compile(engine.dialect)
+                with engine.begin() as conn:
+                    conn.execute(text(
+                        f'ALTER TABLE "{table.name}" ADD COLUMN "{col.name}" {coltype}'
+                    ))
 
 
 class Resume(SQLModel, table=True):
@@ -40,4 +59,5 @@ class Scan(SQLModel, table=True):
     match_rate: float = 0.0
     subscores: str = "{}"           # JSON blob
     term_alignment: str = "[]"      # JSON blob
+    issues: str = "{}"              # JSON blob: diagnostic issues by category
     created_at: datetime = Field(default_factory=_now)

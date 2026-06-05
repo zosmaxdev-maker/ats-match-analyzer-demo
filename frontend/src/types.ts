@@ -16,3 +16,10 @@ export interface ScanResult {
   term_alignment: TermAlignment[];
   issues?: Record<string, string[]>;
 }
+
+export interface HistoryItem {
+  scan_id: number;
+  title: string;
+  match_rate: number;
+  created_at: string;
+}

@@ -74,6 +74,10 @@ def main():
                           "Formatting", "Recruiter Tips"]:
                 assert label in body, f"sub-score '{label}' missing"
             assert "issue" in body, "expected an 'issues to fix' count"
+            # history dropdown appears once a scan has been persisted (spec §9)
+            assert "Past scans" in body, "history picker missing after scan"
+            assert page.get_by_role("combobox", name="Scan history").count(), "no history select"
+            print("History picker OK — past scans listed.")
             gauge = page.locator("span").filter(has_text="%").first.inner_text()
             print(f"Browser smoke OK — gauge shows {gauge}; skills table + ✕ markers present.")
 

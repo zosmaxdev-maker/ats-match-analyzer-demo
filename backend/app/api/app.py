@@ -107,7 +107,8 @@ def create_app(engine) -> FastAPI:
         scan = Scan(resume_id=resume.id, jd_id=jd.id, title=jd.title,
                     match_rate=result.match_rate,
                     subscores=json.dumps(subscores),
-                    term_alignment=json.dumps(alignment))
+                    term_alignment=json.dumps(alignment),
+                    issues=json.dumps(issues))
         session.add(scan)
         session.commit()
         session.refresh(scan)
@@ -145,6 +146,7 @@ def create_app(engine) -> FastAPI:
         return {"scan_id": scan.id, "title": scan.title, "match_rate": scan.match_rate,
                 "subscores": json.loads(scan.subscores),
                 "term_alignment": json.loads(scan.term_alignment),
+                "issues": json.loads(scan.issues or "{}"),
                 "created_at": scan.created_at.isoformat()}
 
     return app

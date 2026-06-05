@@ -11,12 +11,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlmodel import SQLModel, create_engine
 
 from app.api.app import create_app
+from app.db import ensure_schema
 
 DB_PATH = Path(__file__).resolve().parents[2] / "data" / "ats.db"
 DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 engine = create_engine(f"sqlite:///{DB_PATH}", connect_args={"check_same_thread": False})
 SQLModel.metadata.create_all(engine)
+ensure_schema(engine)  # add columns a pre-existing dev DB may be missing
 
 app = create_app(engine)
 app.add_middleware(
