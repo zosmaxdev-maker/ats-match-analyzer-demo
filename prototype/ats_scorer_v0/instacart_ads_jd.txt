@@ -1,0 +1,33 @@
+Senior Software Engineer — Ads, Instacart
+
+We're looking for a Senior Software Engineer to join our Ads team. You'll play a critical role in the evolution of our Ads suite and help build world-class reporting solutions across various platforms, ensuring that advertisers and retailers receive timely, accurate, and actionable data insights. By working closely with Product Designers, Product Managers, Data Scientists, Machine Learning Engineers, and other cross-functional partners, you'll contribute to the advancement of our Ads suite and guarantee a seamless flow of data to our users.
+
+The Instacart Ads team is at the forefront of refining our Ads products and supporting infrastructure, so your work will directly enhance our capability to process petabyte-scale data and deliver reports essential for billing, strategic decision-making, and partner management.
+
+The Ads Solutions Team is a vibrant collective of engineers pioneering new advertising formats at Instacart. Tasked with incubating and scaling cutting-edge ad solutions, our team fuels revenue growth and sustains vital partnerships within the Instacart Retail Media Network. Our suite of display advertising offerings empowers brands to engage and educate consumers.
+
+As a Senior Engineer, you'll be integral to a full-stack team driving end-to-end development from client to backend:
+Lead the design and implementation of new ad formats.
+Collaborate across teams and across functions to set product requirements and long-term strategies.
+Uphold and elevate technical standards, ensuring superior code quality, test coverage, and system performance.
+Embrace cross-functional roles and tackle challenges beyond just code to amplify product outcomes.
+
+Minimum Qualifications
+Bachelor's degree or higher in Computer Science, Software Engineering, or a related field, or equivalent proven industry experience (4+ years).
+5+ years of experience in software engineering.
+Comprehensive understanding of distributed systems, proven experience with data processing technologies such as DBT and Airflow and common web frameworks such as Rails.
+Highly proficient with SQL, capable of writing and reviewing complex queries for data analysis and debugging.
+You can design for scale with the entire system in mind.
+Solid communicator, comfortable seeking and receiving feedback.
+Strong analytical and debugging skills.
+Strong sense of ownership working with a large codebase and diverse suite of products.
+A collaborative mindset to be able to partner with engineers, designers and PMs from multiple teams to co-create impactful solutions while supporting system contributions.
+Strong organizational skills with the ability to communicate and present ideas clearly and influence key stakeholders at the manager, director, and VP level.
+
+Preferred Qualifications
+Prior work experience in the digital advertising industry.
+Experience with big data technologies such as Spark, Hadoop, Flink, Hive or Kafka, and with both streaming and batching data pipelines.
+Proven experience with distributed system design.
+Strong general programming and algorithm skills.
+Strong attention to detail and accuracy in the implementation, keen eye for edge cases and code reviews.
+Data driven mindset.

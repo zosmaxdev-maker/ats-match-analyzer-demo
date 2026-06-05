@@ -1,0 +1,27 @@
+# --- life-os meta (not part of the tool repo) ---
+index.md
+CLAUDE.md
+
+# --- python ---
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# --- node / frontend ---
+node_modules/
+dist/
+.vite/
+
+# --- personal data: never commit real resumes / JDs / pipeline ---
+*.pdf
+*.docx
+*.DS_Store
+*.tmp
+.~lock*
+backend/data/*.db
+backend/data/local/
+
+# --- allow synthetic fixtures explicitly ---
+!backend/tests/fixtures/**

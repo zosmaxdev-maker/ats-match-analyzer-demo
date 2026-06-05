@@ -1,0 +1,115 @@
+{
+  "resume": "z.zheng_resume_26.pdf",
+  "components": {
+    "parseability": {
+      "score": 80,
+      "issues": [
+        "疑似多栏(双栏)排版 — 多数 ATS 会把两栏文字交错混读,强烈建议改为单栏。"
+      ],
+      "good": [
+        "无表格,阅读顺序安全",
+        "包含 Experience / Education / Skills 标准章节"
+      ]
+    },
+    "searchability": {
+      "score": 95,
+      "issues": [
+        "未检测到 LinkedIn 链接(可选,但建议加)。"
+      ],
+      "good": [
+        "含邮箱",
+        "含电话",
+        "含工作日期"
+      ],
+      "contact": {
+        "email": true,
+        "phone": true,
+        "linkedin": false
+      }
+    },
+    "content": {
+      "score": 97,
+      "issues": [
+        "出现弱表述 (responsible) — 替换为具体动作动词。"
+      ],
+      "good": [
+        "约 51% 要点含量化数据",
+        "含 13 个强动词",
+        "篇幅适中 (~471 词)"
+      ]
+    },
+    "keyword": {
+      "score": 48,
+      "matched": [
+        "machine learning",
+        "data pipeline",
+        "systems",
+        "sql",
+        "kafka",
+        "data",
+        "ads",
+        "software",
+        "system",
+        "senior",
+        "engineer",
+        "design",
+        "code",
+        "skills",
+        "cross-functional"
+      ],
+      "missing_hard_skills": [
+        "distributed systems",
+        "distributed",
+        "airflow",
+        "spark",
+        "hadoop",
+        "flink"
+      ],
+      "missing_keywords": [
+        "instacart",
+        "suite",
+        "solutions",
+        "product",
+        "engineers",
+        "advertising",
+        "proven",
+        "ensuring",
+        "designers"
+      ],
+      "jd_keywords": [
+        "machine learning",
+        "distributed systems",
+        "data pipeline",
+        "distributed",
+        "systems",
+        "airflow",
+        "sql",
+        "spark",
+        "hadoop",
+        "flink",
+        "kafka",
+        "data",
+        "ads",
+        "software",
+        "instacart",
+        "suite",
+        "solutions",
+        "product",
+        "system",
+        "senior",
+        "engineer",
+        "engineers",
+        "advertising",
+        "design",
+        "code",
+        "proven",
+        "skills",
+        "ensuring",
+        "designers",
+        "cross-functional"
+      ]
+    }
+  },
+  "overall": 74,
+  "grade": "C — 需补关键词/改格式"
+}

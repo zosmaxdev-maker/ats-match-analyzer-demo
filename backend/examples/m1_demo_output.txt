@@ -1,0 +1,16 @@
+=== M1 CLI DEMO: synthetic resume vs Instacart-Ads-style JD ===
+Match Rate: 40.5%
+
+Sub-scores:
+  hard_skills    38.5%
+  soft_skills    66.7%
+
+Missing JD terms (8):
+  ✕ ads  (hard, jd×2, weight 6.0)
+  ✕ software engineering  (hard, jd×1, weight 3.0)
+  ✕ airflow  (hard, jd×1, weight 3.0)
+  ✕ billing  (hard, jd×1, weight 3.0)
+  ✕ rails  (hard, jd×1, weight 3.0)
+  ✕ sql  (hard, jd×1, weight 3.0)
+  ✕ dbt  (hard, jd×1, weight 3.0)
+  ✕ collaboration  (soft, jd×1, weight 1.0)

@@ -1,0 +1,14 @@
+Software Engineer, AI Agents — San Francisco, CA
+
+We are looking for a Software Engineer to build production LLM multi-agent systems.
+You will design agentic workflows, build RAG pipelines, and ship scalable backend
+services. Strong experience with Python, distributed systems, and Kubernetes required.
+
+Requirements:
+- 4+ years of software engineering experience
+- Strong Java or Python; experience with Spring Boot a plus
+- Experience building distributed systems and microservices
+- Hands-on with Kafka, Docker, Kubernetes, AWS
+- Experience with LLM, RAG, agents, or machine learning applications
+- Familiarity with observability, latency optimization, and scalability
+- We sponsor H1B visas.

@@ -1,0 +1,6 @@
+Instacart is hiring a Senior Software Engineer, Ads.
+You will build billing and ads-serving systems for advertisers.
+Required: software engineering, distributed systems, Python, Kafka, Airflow.
+Strong SQL and dbt for the data pipeline; Rails experience a plus.
+You will debug production issues and own data processing at scale.
+Excellent communication and collaboration required.
