@@ -1,0 +1,54 @@
+# Resume ATS Match Analyzer
+
+Local-first personal tool: score one résumé against one job description and see, on one screen, how well they match and exactly what to fix. A paywall-free, transparent take on Jobscan-style scanners. Full design in [`spec.md`](spec.md).
+
+## Status — milestone progress
+
+| Milestone | Scope | State |
+|---|---|---|
+| **M1** | Scoring core (CLI): normalize · taxonomy · extract · weight · scorer · gap list | ✅ done |
+| M2 | Ingestion: PDF/DOCX résumé parsing + section map; JD from Greenhouse/Lever/Ashby JSON + paste | ⬜ |
+| M3 | API + persistence: FastAPI + SQLite history | ⬜ |
+| M4 | Frontend: match-rate gauge, sub-score bars, skills table, highlighted skills | ⬜ |
+| M5 | Diagnostics: formatting / searchability / recruiter rule checks | ⬜ |
+| M6 | (stretch) honest suggest mode | ⬜ |
+
+Built test-first (red → green → refactor).
+
+## M1 — CLI scorer
+
+![M1 CLI output](docs/screenshots/m1_cli.png)
+
+```bash
+cd backend
+python -m app.cli <resume.txt> <jd.txt> [taxonomy.json]
+```
+
+Output: a weighted keyword **Match Rate**, hard/soft **sub-scores**, and a **gap list** of missing JD terms ranked by weight. Scoring (spec §7):
+
+```
+match_rate = 100 * Σ(weight_t for matched t) / Σ(weight_t for all JD t)
+weight_t   = type_factor(t) * (1 + log2(jd_frequency_t))
+type_factor: hard=3, soft=1, other=1.5
+```
+
+Matching is exact / alias (`K8s`↔`kubernetes`) / fuzzy ≥90 (typos).
+
+## Develop
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install pytest rapidfuzz pillow
+cd backend && pytest          # 33 tests
+```
+
+## Layout
+
+```
+backend/app/scoring/   # M1 core (normalize, taxonomy, extract, weight, scorer)
+backend/app/cli.py     # M1 CLI entry
+backend/tests/         # TDD test suite
+tools/text_to_png.py   # render CLI output to a screenshot
+docs/screenshots/      # milestone proof images
+prototype/             # original untested prototype (reference only)
+```
