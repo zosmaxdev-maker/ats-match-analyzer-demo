@@ -9,7 +9,7 @@ Local-first personal tool: score one résumé against one job description and se
 | **M1** | Scoring core (CLI): normalize · taxonomy · extract · weight · scorer · gap list | ✅ done |
 | **M2** | Ingestion: PDF/DOCX résumé parsing + section map; JD from Greenhouse/Lever/Ashby JSON + HTML strip | ✅ done |
 | **M3** | API + persistence: FastAPI (resume/jd/scan/history) + SQLite via SQLModel | ✅ done |
-| M4 | Frontend: match-rate gauge, sub-score bars, skills table, highlighted skills | ⬜ |
+| **M4** | Frontend: match-rate gauge, sub-score bars, skills table, highlighted skills | ✅ done |
 | M5 | Diagnostics: formatting / searchability / recruiter rule checks | ⬜ |
 | M6 | (stretch) honest suggest mode | ⬜ |
 
@@ -57,6 +57,25 @@ FastAPI over SQLite (SQLModel). Run: `cd backend && PYTHONPATH=. uvicorn app.api
 | `GET /api/scan/{id}` | reload a stored scan |
 
 Scans store `extracted_terms` / `term_alignment` as JSON snapshots, so history renders reproducibly (spec §6).
+
+## M4 — Frontend
+
+React + Vite + TypeScript + Tailwind, laid out like a Jobscan scanner: left rail with the SVG **Match Rate** gauge + sub-score bars ("N issues to fix"), main panel with **Skills Comparison** (Skill / Resume / Job Description table, missing terms flagged ✕) and **Highlighted Skills** (résumé with matched JD terms highlighted inline). No locked rows, no upsell.
+
+| Skills Comparison | Highlighted Skills |
+|---|---|
+| ![M4 skills](docs/screenshots/m4_ui.png) | ![M4 highlight](docs/screenshots/m4_ui_highlight.png) |
+
+```bash
+cd frontend && npm install && npm run dev      # proxies /api -> :8000
+npm test                                        # 23 Vitest unit/component tests
+```
+
+**Browser smoke** (`tools/browser_smoke.py`, Playwright/Chromium): launches the real UI, uploads a résumé, pastes a JD, clicks Scan, and asserts the gauge + skills table + ✕ markers render — then captures the screenshots above. Run with both servers up:
+
+```bash
+python tools/browser_smoke.py
+```
 
 ## Develop
 

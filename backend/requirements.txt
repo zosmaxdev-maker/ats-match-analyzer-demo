@@ -1,0 +1,10 @@
+# Runtime deps (spec §10)
+fastapi
+uvicorn[standard]
+sqlmodel
+pydantic
+httpx
+python-multipart
+pdfplumber
+python-docx
+rapidfuzz

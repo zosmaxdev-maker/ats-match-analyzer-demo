@@ -1,0 +1,6 @@
+# Test + tooling deps
+-r requirements.txt
+pytest
+fpdf2          # generate PDF fixtures in tests
+pillow         # render CLI/API output to milestone screenshots
+playwright     # headless-browser smoke test for the frontend (tools/browser_smoke.py)
