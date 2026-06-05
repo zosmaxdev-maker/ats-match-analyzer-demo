@@ -1,0 +1,9 @@
+=== M2 Ingestion demo ===
+JD source : greenhouse
+JD title  : Senior Software Engineer, Ads
+JD company: Instacart
+Résumé sections detected: EDUCATION, EXPERIENCE, HEADER, SKILLS, SUMMARY
+  SKILLS -> 'Python, Java, Kafka, Kubernetes, SQL'
+
+Match Rate: 31.0%  (hard 33% / soft 0%)
+Missing JD terms: data pipeline, airflow, billing, rails, dbt, ads, communication, collaboration

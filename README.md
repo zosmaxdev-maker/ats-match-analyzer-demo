@@ -7,7 +7,7 @@ Local-first personal tool: score one résumé against one job description and se
 | Milestone | Scope | State |
 |---|---|---|
 | **M1** | Scoring core (CLI): normalize · taxonomy · extract · weight · scorer · gap list | ✅ done |
-| M2 | Ingestion: PDF/DOCX résumé parsing + section map; JD from Greenhouse/Lever/Ashby JSON + paste | ⬜ |
+| **M2** | Ingestion: PDF/DOCX résumé parsing + section map; JD from Greenhouse/Lever/Ashby JSON + HTML strip | ✅ done |
 | M3 | API + persistence: FastAPI + SQLite history | ⬜ |
 | M4 | Frontend: match-rate gauge, sub-score bars, skills table, highlighted skills | ⬜ |
 | M5 | Diagnostics: formatting / searchability / recruiter rule checks | ⬜ |
@@ -33,6 +33,14 @@ type_factor: hard=3, soft=1, other=1.5
 ```
 
 Matching is exact / alias (`K8s`↔`kubernetes`) / fuzzy ≥90 (typos).
+
+## M2 — Ingestion
+
+![M2 ingestion](docs/screenshots/m2_ingestion.png)
+
+- **Résumé**: `parse_resume(path)` → plain text + section map (HEADER/SUMMARY/EXPERIENCE/SKILLS/EDUCATION) via heading heuristics. PDF (`pdfplumber`), DOCX (`python-docx`).
+- **JD**: `parse_jd(payload, source)` for `greenhouse` / `lever` / `ashby` JSON → `{title, company, text}`, with HTML-entity decoding and tag stripping (`html_to_text`).
+- End-to-end: ingest JD JSON + résumé DOCX → detect sections → M1 scorer.
 
 ## Develop
 
