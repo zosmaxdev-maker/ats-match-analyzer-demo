@@ -42,3 +42,20 @@ export async function runScan(resumeId: number, jdId: number): Promise<ScanResul
     }),
   );
 }
+
+export interface SuggestResp {
+  term: string;
+  suggestions: string[];
+  auto_applied: boolean;
+  disclaimer: string;
+}
+
+export async function suggest(scanId: number, term: string): Promise<SuggestResp> {
+  return json(
+    await fetch("/api/suggest", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ scan_id: scanId, term }),
+    }),
+  );
+}

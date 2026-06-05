@@ -81,6 +81,19 @@ def main():
             page.screenshot(path=OUT, full_page=True)
             print(f"screenshot -> {OUT}")
 
+            # M6: opt-in honest-phrasing suggestion for a missing term
+            suggest_btn = page.get_by_role("button", name="Suggest phrasing for airflow")
+            if suggest_btn.count():
+                suggest_btn.first.click()
+                page.wait_for_selector("text=Honest phrasing")
+                panel = page.inner_text("body")
+                assert "[" in panel, "suggestion scaffold should contain a [placeholder]"
+                assert "Never claim a skill" in panel, "anti-fabrication disclaimer missing"
+                print("Suggest mode OK — honest scaffolds with placeholders shown.")
+                sg = OUT.replace(".png", "_suggest.png")
+                page.screenshot(path=sg, full_page=True)
+                print(f"screenshot -> {sg}")
+
             # also capture the Highlighted Skills tab
             page.get_by_role("button", name="Highlighted Skills").click()
             page.wait_for_selector("mark")

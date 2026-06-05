@@ -11,7 +11,7 @@ Local-first personal tool: score one résumé against one job description and se
 | **M3** | API + persistence: FastAPI (resume/jd/scan/history) + SQLite via SQLModel | ✅ done |
 | **M4** | Frontend: match-rate gauge, sub-score bars, skills table, highlighted skills | ✅ done |
 | **M5** | Diagnostics: searchability / formatting / recruiter rule checks → "issues to fix" | ✅ done |
-| M6 | (stretch) honest suggest mode | ⬜ |
+| **M6** | (stretch) honest suggest mode — fill-in scaffolds, never fabricates | ✅ done |
 
 Built test-first (red → green → refactor).
 
@@ -88,6 +88,12 @@ Rule-based checks (`app/scoring/diagnostics.py`) feed the three non-keyword sub-
 - **Recruiter Tips** — no first-person pronouns, quantified results present, JD job title appears.
 
 `/api/scan` now returns all five sub-scores plus an `issues` map grouped by category. Transparent: every issue is a named failing rule, not a magic number.
+
+## M6 — Honest suggest mode (stretch)
+
+![M6 suggest mode](docs/screenshots/m6_ui_suggest.png)
+
+Each missing term gets an opt-in **✍ suggest** action. `POST /api/suggest {scan_id, term}` returns fill-in-the-blank bullet **scaffolds** — every suggestion contains `[placeholders]` you fill with your own real specifics. The engine **never fabricates experience** (spec §2, §8): it proposes structure, not invented facts, and `auto_applied` is always `false`. The panel carries the reminder: *"fill the [brackets] with your real experience — never claim a skill you can't back up."*
 
 ## Develop
 

@@ -1,7 +1,9 @@
 import { sortByJdFrequency } from "../lib/skills";
 import type { TermAlignment } from "../types";
 
-export function SkillsTable({ rows }: { rows: TermAlignment[] }) {
+export function SkillsTable({
+  rows, onSuggest,
+}: { rows: TermAlignment[]; onSuggest?: (term: string) => void }) {
   const sorted = sortByJdFrequency(rows);
   return (
     <table className="w-full text-sm">
@@ -18,6 +20,15 @@ export function SkillsTable({ rows }: { rows: TermAlignment[] }) {
             <td className="py-2 capitalize">
               {r.term}
               <span className="ml-2 text-xs text-slate-400">{r.type}</span>
+              {!r.matched && onSuggest && (
+                <button
+                  onClick={() => onSuggest(r.term)}
+                  className="ml-2 text-xs text-match-blue hover:underline"
+                  aria-label={`Suggest phrasing for ${r.term}`}
+                >
+                  ✍ suggest
+                </button>
+              )}
             </td>
             <td className="py-2 text-center">
               {r.matched ? (

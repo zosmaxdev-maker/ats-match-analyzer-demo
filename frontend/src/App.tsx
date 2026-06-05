@@ -4,7 +4,7 @@ import { SubScoreBar } from "./components/SubScoreBar";
 import { SkillsTable } from "./components/SkillsTable";
 import { HighlightedSkills } from "./components/HighlightedSkills";
 import { subscoreRows, type SubscoreRow } from "./lib/subscores";
-import { ingestJd, runScan, uploadResume } from "./api";
+import { ingestJd, runScan, uploadResume, suggest, type SuggestResp } from "./api";
 import type { ScanResult } from "./types";
 
 const EMPTY_ROWS: SubscoreRow[] = [
@@ -21,6 +21,7 @@ export default function App() {
   const [tab, setTab] = useState<"skills" | "highlight">("skills");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>("");
+  const [tips, setTips] = useState<SuggestResp | null>(null);
 
   const canScan = resumeId !== null && jdText.trim().length > 0 && !busy;
 
@@ -45,6 +46,14 @@ export default function App() {
       const result = await runScan(resumeId!, jd.jd_id);
       setScan(result);
     } catch (err) { setError(String(err)); } finally { setBusy(false); }
+  }
+
+  async function onSuggest(term: string) {
+    if (!scan?.scan_id) return;
+    setError("");
+    try {
+      setTips(await suggest(scan.scan_id, term));
+    } catch (err) { setError(String(err)); }
   }
 
   const matchedTerms = (scan?.term_alignment ?? []).filter((a) => a.matched).map((a) => a.term);
@@ -103,9 +112,27 @@ export default function App() {
               Upload a résumé and paste a job description, then Scan.
             </p>
           ) : tab === "skills" ? (
-            <SkillsTable rows={scan.term_alignment} />
+            <SkillsTable rows={scan.term_alignment} onSuggest={onSuggest} />
           ) : (
             <HighlightedSkills text={resumeText} terms={matchedTerms} />
+          )}
+
+          {tips && (
+            <div className="mt-5 rounded-lg border border-blue-200 bg-blue-50 p-4">
+              <div className="mb-2 flex items-center justify-between">
+                <h3 className="text-sm font-semibold capitalize">
+                  Honest phrasing for “{tips.term}”
+                </h3>
+                <button onClick={() => setTips(null)}
+                  className="text-xs text-slate-500 hover:underline">close</button>
+              </div>
+              <ul className="space-y-1 text-sm">
+                {tips.suggestions.map((s, i) => (
+                  <li key={i} className="rounded bg-white px-3 py-2 font-mono text-xs">{s}</li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-slate-500">{tips.disclaimer}</p>
+            </div>
           )}
         </main>
       </div>

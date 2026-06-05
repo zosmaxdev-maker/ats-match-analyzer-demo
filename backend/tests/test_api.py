@@ -106,6 +106,29 @@ def test_scan_includes_diagnostic_subscores_and_issues(client):
     assert all(isinstance(v, list) for v in body["issues"].values())
 
 
+def test_suggest_returns_honest_scaffolds(client):
+    jd_id = client.post("/api/jd", json={
+        "text": "Need Python, Kafka, Airflow.", "title": "SWE",
+    }).json()["jd_id"]
+    resume_id = client.post("/api/resume", files={
+        "file": ("r.docx", _docx_bytes(), "application/octet-stream"),
+    }).json()["resume_id"]
+    scan_id = client.post("/api/scan", json={"resume_id": resume_id, "jd_id": jd_id}).json()["scan_id"]
+
+    r = client.post("/api/suggest", json={"scan_id": scan_id, "term": "airflow"})
+    assert r.status_code == 200
+    body = r.json()
+    assert len(body["suggestions"]) >= 2
+    # anti-fabrication: each suggestion is a fill-in scaffold
+    assert all("[" in s for s in body["suggestions"])
+    assert body["auto_applied"] is False
+
+
+def test_suggest_unknown_scan_404(client):
+    r = client.post("/api/suggest", json={"scan_id": 999, "term": "airflow"})
+    assert r.status_code == 404
+
+
 def test_scan_missing_ids_404(client):
     r = client.post("/api/scan", json={"resume_id": 999, "jd_id": 999})
     assert r.status_code == 404

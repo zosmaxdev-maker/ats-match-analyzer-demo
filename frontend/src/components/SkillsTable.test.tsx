@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { SkillsTable } from "./SkillsTable";
 import type { TermAlignment } from "../types";
 
@@ -27,5 +28,20 @@ describe("SkillsTable", () => {
     render(<SkillsTable rows={rows} />);
     const bodyRows = screen.getAllByRole("row").slice(1); // skip header
     expect(within(bodyRows[0]).getByText("kafka")).toBeInTheDocument();
+  });
+
+  it("offers a suggest action on missing terms when onSuggest is given", async () => {
+    const user = userEvent.setup();
+    const onSuggest = vi.fn();
+    render(<SkillsTable rows={rows} onSuggest={onSuggest} />);
+    const airflow = screen.getByText("airflow").closest("tr")!;
+    await user.click(within(airflow).getByRole("button", { name: /suggest/i }));
+    expect(onSuggest).toHaveBeenCalledWith("airflow");
+  });
+
+  it("does not show a suggest action on matched terms", () => {
+    render(<SkillsTable rows={rows} onSuggest={() => {}} />);
+    const kafka = screen.getByText("kafka").closest("tr")!;
+    expect(within(kafka).queryByRole("button", { name: /suggest/i })).toBeNull();
   });
 });

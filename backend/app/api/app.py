@@ -17,6 +17,7 @@ from app.ingestion.resume import parse_resume
 from app.scoring.diagnostics import diagnose
 from app.scoring.extract import extract_terms
 from app.scoring.scorer import score
+from app.scoring.suggest import suggest_phrasings
 from app.scoring.taxonomy import default_taxonomy
 
 TAXO = default_taxonomy()
@@ -31,6 +32,11 @@ class JDIn(BaseModel):
 class ScanIn(BaseModel):
     resume_id: int
     jd_id: int
+
+
+class SuggestIn(BaseModel):
+    scan_id: int
+    term: str
 
 
 def _extracted_terms(text: str) -> list[dict]:
@@ -108,6 +114,22 @@ def create_app(engine) -> FastAPI:
         return {"scan_id": scan.id, "match_rate": result.match_rate,
                 "subscores": subscores, "term_alignment": alignment,
                 "issues": issues}
+
+    @app.post("/api/suggest")
+    def suggest(body: SuggestIn, session: Session = Depends(get_session)):
+        scan = session.get(Scan, body.scan_id)
+        if scan is None:
+            raise HTTPException(404, "scan not found")
+        alignment = json.loads(scan.term_alignment)
+        match = next((a for a in alignment if a["term"] == body.term.lower()), None)
+        term_type = match["type"] if match else TAXO.type_of(body.term)
+        return {
+            "term": body.term,
+            "suggestions": suggest_phrasings(body.term, term_type),
+            "auto_applied": False,
+            "disclaimer": "Honest scaffolds only — fill the [brackets] with your "
+                          "real experience. Never claim a skill you can't back up.",
+        }
 
     @app.get("/api/history")
     def history(session: Session = Depends(get_session)):
