@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>用一个 Overnight Agent 从 0 到 1 · 8 个 AI Coding 技巧</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3340;
+    --fg:#e6edf3; --muted:#9aa7b4; --accent:#58a6ff; --green:#3fb950;
+    --amber:#d29922; --red:#f85149; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px;}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:var(--mono);font-size:.86em;background:#243041;padding:.12em .4em;border-radius:5px;}
+  /* hero */
+  header{padding:64px 0 40px;border-bottom:1px solid var(--line);
+    background:radial-gradient(1200px 400px at 20% -10%,rgba(88,166,255,.14),transparent);}
+  .kicker{color:var(--accent);font-weight:600;letter-spacing:.04em;font-size:.82rem;text-transform:uppercase;}
+  h1{font-size:2.1rem;line-height:1.25;margin:.4em 0 .3em;font-weight:800;}
+  .sub{color:var(--muted);font-size:1.05rem;max-width:680px;}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;}
+  .stat b{font-size:1.25rem;display:block}
+  .stat span{color:var(--muted);font-size:.78rem}
+  /* sections */
+  section{padding:40px 0;border-bottom:1px solid var(--line);}
+  h2{font-size:1.35rem;margin:0 0 18px;font-weight:700;}
+  .lead{color:var(--muted);margin:-8px 0 26px;}
+  /* tip cards */
+  .tip{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin:16px 0;position:relative;overflow:hidden;}
+  .tip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);}
+  .tip.warn::before{background:var(--amber)}
+  .tip h3{margin:0 0 4px;font-size:1.12rem;display:flex;align-items:center;gap:10px;}
+  .num{flex:none;width:30px;height:30px;border-radius:8px;background:#1f6feb22;color:var(--accent);
+    display:grid;place-items:center;font-weight:800;font-size:.95rem;border:1px solid #1f6feb55;}
+  .tip .why{color:var(--fg);margin:.4em 0 .7em;}
+  .evi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+    font-size:.92rem;color:var(--muted);}
+  .evi b{color:var(--green);font-weight:600}
+  .tag{display:inline-block;font-size:.72rem;color:var(--muted);background:#243041;border:1px solid var(--line);
+    border-radius:999px;padding:2px 10px;margin-bottom:10px;}
+  /* bug table */
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px;}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;}
+  td code{white-space:nowrap}
+  /* pipeline */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 4px;font-family:var(--mono);font-size:.9rem;}
+  .node{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;}
+  .node.dead{border-color:#5b2a2a;color:var(--red);text-decoration:line-through;opacity:.8}
+  .node.win{border-color:#225c2e;color:var(--green)}
+  .arrow{color:var(--muted)}
+  /* shots */
+  figure{margin:18px 0 0}
+  img{width:100%;border:1px solid var(--line);border-radius:12px;display:block}
+  figcaption{color:var(--muted);font-size:.82rem;margin-top:8px;text-align:center}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr}h1{font-size:1.7rem}}
+  footer{padding:40px 0 70px;color:var(--muted);font-size:.86rem}
+  .pill{color:var(--green)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">A Case Study in Agentic Coding</div>
+    <h1>用一个 Overnight Agent 从 0 到 1<br>8 个真正让它「可信」的 AI Coding 技巧</h1>
+    <p class="sub">一个 AI agent 在无人值守的一夜里,把一份 design doc 变成了可运行的全栈应用
+      —— Resume ATS Match Analyzer。下面不是「让 agent 写代码」的入门,而是让<b>无人盯着也不跑偏、不糊弄</b>的那几招。</p>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>里程碑 M1–M6</span></div>
+      <div class="stat"><b>118</b><span>测试 · 全绿</span></div>
+      <div class="stat"><b>100%</b><span>TDD red→green</span></div>
+      <div class="stat"><b>1</b><span>夜 · 无人值守</span></div>
+      <div class="stat"><b>2</b><span>用到的 Skill</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>这个项目是什么</h2>
+    <p class="lead">一个本地优先的个人工具:把一份简历对一个 JD 打分,一屏看清匹配度 + 该改什么
+      —— 去掉付费墙的 Jobscan。Python(FastAPI)+ React,SQLite 存历史。</p>
+    <div class="grid2">
+      <figure><img src="screenshots/m4_ui.png" alt="ATS UI" />
+        <figcaption>成品:Match Rate 仪表盘 + 5 子分 + 技能对比表</figcaption></figure>
+      <figure><img src="screenshots/m1_cli.png" alt="CLI" />
+        <figcaption>起点:M1 是个 CLI 评分核心,先证明算法成立</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>先说清楚:用了哪些「魔法」</h2>
+    <p class="lead">很多人以为 agent 写代码靠一堆神秘工具。其实<b>核心只有两个 skill</b> ——
+      其余全是工程纪律。</p>
+    <div class="tip"><h3><span class="num">·</span>TDD skill + <code>/loop</code></h3>
+      <div class="why">TDD 提供「成没成」的客观信号;<code>/loop</code> 让 agent 自定节奏、每轮结束安排下一次唤醒,
+        从而跨越多个 context 窗口持续推进。design doc 不是 skill 生成的 —— <b>是人先写好的</b>,
+        这恰恰是第 1 招的重点。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>8 个技巧</h2>
+    <p class="lead">前 3 条是「流程骨架」,后 5 条是「可信度」—— 后者才是 overnight agent 区别于一次性 demo 的关键,
+      也最容易被忽略。</p>
+
+    <div class="tip"><span class="tag">流程</span>
+      <h3><span class="num">1</span>让文档承载决策,agent 只执行</h3>
+      <div class="why">价值不在「有文档」,而在文档把活拆成了 <b>M1–M6 + 每个有 Definition of Done + §7 把评分公式写死</b>。
+        意图与决策固化在文档里,agent 照着做就难跑偏。</div>
+      <div class="evi">这个项目:<b>match_rate / 权重公式 / 5 个子分 / 数据模型</b>全部来自 design doc。
+        agent 没有「自由发挥」业务规则的空间 —— 它只把文档翻译成测试和代码。</div>
+    </div>
+
+    <div class="tip"><span class="tag">流程</span>
+      <h3><span class="num">2</span>TDD = 无人值守时的「客观成败信号」</h3>
+      <div class="why">人睡着了,谁来判断「它真的成了」?测试。<b>先写失败测试 → 看它失败 → 写最小实现 → 看它通过</b>。
+        没看到测试失败过,就不知道测试到底测没测对东西。</div>
+      <div class="evi">red→green 不是走过场,它<b>真抓到了 4 个 bug</b>(下一节有清单)。
+        这是 agent 自我纠错的核心回路。</div>
+    </div>
+
+    <div class="tip"><span class="tag">流程</span>
+      <h3><span class="num">3</span>每个 milestone = 一个 commit + push</h3>
+      <div class="why">每个里程碑独立提交并推到 GitHub:既是<b>可回滚的检查点</b>,
+        又是 <b>PR 大小的可 review 单元</b>,还在 context 丢失/崩溃后能续上。</div>
+      <div class="evi">6 个里程碑 = 6 个干净 commit(<code>M1…</code>→<code>M6…</code>),
+        每个都带截图证据。任何一步出问题,最多只丢一个里程碑的工作量。</div>
+    </div>
+
+    <div class="tip warn"><span class="tag" style="color:var(--amber)">纠正一个常见误解</span>
+      <h3><span class="num">4</span>防跑偏靠「自动闸门」,不是靠人盯</h3>
+      <div class="why">「每个 milestone 停下来 review」听着对,但 <b>overnight 时人在睡觉,根本没在 review</b>。
+        真正防跑偏的是<b>客观闸门</b>:测试全绿 + 截图证据 + git diff 自检。分清「有人值守的 review」和「无人值守的自动闸门」。</div>
+      <div class="evi">每个里程碑收尾必须满足:<b>所有测试通过</b> + <b>浏览器/CLI 截图入库</b> + <b>干净 commit</b>。
+        三个闸门全过才进下一关。</div>
+    </div>
+
+    <div class="tip"><span class="tag" style="color:var(--green)">可信度</span>
+      <h3><span class="num">5</span>证据优先 —— 禁止口说「works」</h3>
+      <div class="why">Agent 最危险的话是「我测试过了,没问题」。要求它<b>拿出可看的证据</b>:
+        测试输出、API 响应、真实截图。说成了 ≠ 真的成了。</div>
+      <div class="evi">M4 前端的验收图是 <b>Playwright 驱动真 Chromium</b> 跑出来的 ——
+        上传简历 → 粘 JD → 点 Scan → 断言仪表盘/表格/✕ 真渲染了,再截图。不是「我觉得它能跑」。</div>
+      <figure><img src="screenshots/m6_ui_suggest.png" alt="suggest mode" />
+        <figcaption>真实渲染证据:点 ✍ suggest 弹出带占位符的诚实措辞脚手架</figcaption></figure>
+    </div>
+
+    <div class="tip"><span class="tag" style="color:var(--green)">可信度</span>
+      <h3><span class="num">6</span>环境撞墙,自己绕路</h3>
+      <div class="why">Agent 一定会撞上权限/工具墙。会卡住、会乱问人都不行 —— <b>会自主找到替代路径</b>才是真本事。</div>
+      <div class="flow">
+        <span class="node dead">preview 连接器</span><span class="arrow">→ 无 Google Drive 权限</span>
+        <span class="node dead">Chrome 连接器</span><span class="arrow">→ 需交互选浏览器</span>
+        <span class="arrow">→</span><span class="node win">Playwright headless ✓</span>
+      </div>
+      <div class="evi">两个浏览器方案 overnight 都用不了(一个无文件权限,一个要人点选)。
+        agent 没卡住、没半夜把人叫醒,<b>改用 Playwright headless Chromium 自主完成真浏览器验证</b>。</div>
+    </div>
+
+    <div class="tip"><span class="tag" style="color:var(--green)">可信度</span>
+      <h3><span class="num">7</span>把状态外置,支持冷启动续跑</h3>
+      <div class="why">loop 跨了十几个 turn、多个 context 窗口。agent 的「记忆」会丢 ——
+        所以把进度<b>外置成文件</b>:每次重入先读,就知道做到哪了。</div>
+      <div class="evi">用 <b>git log + README 状态表 + 项目 index</b> 当外部记忆。
+        每次 loop 重新进来,先看 commit 历史和状态表 → 立刻知道「M4 done,下一步 M5」。</div>
+    </div>
+
+    <div class="tip"><span class="tag" style="color:var(--green)">可信度</span>
+      <h3><span class="num">8</span>守边界 · 诚实报短板 · 知道何时停</h3>
+      <div class="why">可逆/明显的自己定,<b>对外/不可逆的上交人决定</b>;主动说出哪里没做好;
+        scope 做完就停,别无限造功能。</div>
+      <div class="evi">
+        · <b>守边界</b>:repo 默认 private、gitignore 个人简历;GitHub 账号对不上 → 标成「晨间你确认」,不擅自推真账号<br>
+        · <b>报短板</b>:主动说 taxonomy 没接 NLP 会漏词、旧 DB 缺列崩过、早期截图是渲染文本不是真截图<br>
+        · <b>知道停</b>:6 里程碑 + 收尾做完后<b>主动收掉 loop</b>,把剩余「开放问题」当人的决策交还,而不是 scope creep
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>TDD 真抓到的 4 个 Bug</h2>
+    <p class="lead">「先看测试失败」不是仪式 —— 这些 bug 都是在 red→green 过程中被逼出来的,
+      要是先写代码后补测试,大概率被漏掉。</p>
+    <table>
+      <thead><tr><th>Bug</th><th>现象</th><th>怎么被抓到</th></tr></thead>
+      <tbody>
+        <tr><td>alias 重复计数</td><td><code>apache kafka</code> 里的 <code>kafka</code> 被又数了一次</td>
+          <td>计频测试断言 =1,实得 2 → 加「匹配后消费 span」</td></tr>
+        <tr><td>HTML 块内换行</td><td><code>&lt;p&gt;</code> 内的原始换行被当成块边界</td>
+          <td>「折叠行内空白」测试失败 → 改用 sentinel 区分</td></tr>
+        <tr><td>函数插错位</td><td>新函数插进类中间,把后面方法变成死代码</td>
+          <td>一票 <code>AttributeError</code> → 移到类末尾</td></tr>
+        <tr><td>旧 DB schema</td><td>加了 <code>issues</code> 列,旧 <code>ats.db</code> 直接崩</td>
+          <td>真浏览器 smoke 超时 → 加启动期自动补列 <code>ensure_schema()</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>一句话总结</h2>
+    <p class="lead" style="font-size:1.05rem;color:var(--fg)">
+      让 agent 写代码不难;让<b class="pill">无人值守的 agent 既不跑偏、也不糊弄</b>才难。
+      秘诀不是更强的模型,而是 <b>文档承载决策 · TDD 当客观信号 · 每步留可回滚证据 · 撞墙自己绕 · 守住人的边界</b>。
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    案例:Resume ATS Match Analyzer · TDD · 118 tests · 一夜无人值守自主完成<br>
+    本页由该 agent 自己生成 —— 包括它对自己工作方式的复盘。
+  </div>
+</footer>
+</body>
+</html>
