@@ -3,8 +3,8 @@ by heading heuristics. Some sub-scores care WHERE a term appears (a skill only
 in SKILLS is weaker than one demonstrated in EXPERIENCE)."""
 from app.ingestion.sections import detect_sections
 
-RESUME = """Zetian Zheng
-ztn.zheng@gmail.com | San Francisco, CA
+RESUME = """Jordan Lee
+jordan@example.com | San Francisco, CA
 
 SUMMARY
 Senior software engineer with 8 years of experience.
@@ -27,7 +27,7 @@ def test_detects_known_sections():
 
 def test_header_holds_contact_preamble():
     secs = detect_sections(RESUME)
-    assert "ztn.zheng@gmail.com" in secs["HEADER"]
+    assert "jordan@example.com" in secs["HEADER"]
 
 
 def test_heading_synonym_maps_to_canonical():

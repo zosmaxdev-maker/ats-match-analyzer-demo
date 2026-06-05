@@ -8,7 +8,7 @@ from app.scoring.diagnostics import (
 )
 
 GOOD_SECTIONS = {
-    "HEADER": "Zetian Zheng\nztn.zheng@gmail.com | (415) 555-0100",
+    "HEADER": "Jordan Lee\njordan@example.com | (415) 555-0100",
     "SUMMARY": "Senior engineer.",
     "EXPERIENCE": "Built Kafka pipelines; cut latency by 40% and saved $2M.",
     "SKILLS": "Python, Kafka",
@@ -19,7 +19,7 @@ GOOD_TEXT = "\n".join(GOOD_SECTIONS.values())
 
 # ---- Searchability ----
 def test_searchability_flags_missing_email():
-    secs = {**GOOD_SECTIONS, "HEADER": "Zetian Zheng"}
+    secs = {**GOOD_SECTIONS, "HEADER": "Jordan Lee"}
     issues = searchability_issues("\n".join(secs.values()), secs)
     assert any("email" in i.lower() for i in issues)
 

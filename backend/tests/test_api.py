@@ -25,7 +25,7 @@ def client():
 
 def _docx_bytes():
     doc = Document()
-    for ln in ["Zetian Zheng", "SKILLS", "Python, Kafka, Kubernetes",
+    for ln in ["Jordan Lee", "SKILLS", "Python, Kafka, Kubernetes",
                "EXPERIENCE", "Built data pipelines with Kafka."]:
         doc.add_paragraph(ln)
     buf = io.BytesIO()

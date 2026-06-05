@@ -1,8 +1,8 @@
 === M3 API end-to-end smoke (live uvicorn) ===
-POST /api/jd      -> jd_id=2  title='Senior SWE, Ads'
+POST /api/jd      -> jd_id=7  title='Senior SWE, Ads'
                      extracted_terms: 11 terms
-POST /api/resume  -> resume_id=4  sections=EDUCATION, EXPERIENCE, HEADER, SKILLS, SUMMARY
-POST /api/scan    -> scan_id=1  match_rate=31.0345%  subscores={'hard_skills': 33.333333333333336, 'soft_skills': 0.0}
+POST /api/resume  -> resume_id=6  sections=EDUCATION, EXPERIENCE, HEADER, SKILLS, SUMMARY
+POST /api/scan    -> scan_id=7  match_rate=31.0345%  subscores={'hard_skills': 33.333333333333336, 'soft_skills': 0.0, 'searchability': 100.0, 'formatting': 100.0, 'recruiter_tips': 33.3}
                      missing: data pipeline, communication, collaboration, airflow, billing, rails, dbt, ads
-GET  /api/history -> 1 scan(s); latest = #1 'Senior SWE, Ads' @ 31.0345%
-GET  /api/scan/1 -> reloaded ok, match_rate=31.0345%
+GET  /api/history -> 7 scan(s); latest = #7 'Senior SWE, Ads' @ 31.0345%
+GET  /api/scan/7 -> reloaded ok, match_rate=31.0345%

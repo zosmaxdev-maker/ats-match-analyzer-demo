@@ -7,8 +7,8 @@ from fpdf import FPDF
 from app.ingestion.resume import parse_resume, parse_docx, parse_pdf
 
 LINES = [
-    "Zetian Zheng",
-    "ztn.zheng@gmail.com",
+    "Jordan Lee",
+    "jordan@example.com",
     "SKILLS",
     "Python, Kafka, Kubernetes",
     "EXPERIENCE",

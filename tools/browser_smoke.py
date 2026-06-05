@@ -15,7 +15,7 @@ URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:5173"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "docs/screenshots/m4_ui.png"
 
 RESUME_LINES = [
-    "Zetian Zheng", "ztn.zheng@gmail.com | San Francisco, CA",
+    "Jordan Lee", "jordan@example.com | San Francisco, CA",
     "SUMMARY",
     "Senior software engineer, 8 years building distributed systems and microservices.",
     "EXPERIENCE",

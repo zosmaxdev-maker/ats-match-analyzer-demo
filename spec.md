@@ -1,6 +1,6 @@
 # Resume ATS Match Analyzer — Design Doc
 
-**Author:** Zetian Zheng
+**Author:** Jordan Lee
 **Status:** Draft v1
 **Last updated:** 2026-06-05
 **Scope:** Single-user personal tool (local-first), Python (FastAPI) backend + React frontend

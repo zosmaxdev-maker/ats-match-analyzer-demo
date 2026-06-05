@@ -20,7 +20,7 @@ GREENHOUSE = {
 }
 
 RESUME_LINES = [
-    "Zetian Zheng", "ztn.zheng@gmail.com",
+    "Jordan Lee", "jordan@example.com",
     "SUMMARY", "Senior engineer, distributed systems, 8 yrs.",
     "EXPERIENCE", "Built Kafka pipelines and data processing at scale.",
     "TECHNICAL SKILLS", "Python, Java, Kafka, Kubernetes, SQL",

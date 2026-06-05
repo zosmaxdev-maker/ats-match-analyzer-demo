@@ -11,7 +11,7 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
 
 def resume_bytes():
     doc = Document()
-    for ln in ["Zetian Zheng", "ztn.zheng@gmail.com",
+    for ln in ["Jordan Lee", "jordan@example.com",
                "SUMMARY", "Senior engineer, distributed systems.",
                "EXPERIENCE", "Built Kafka pipelines and data processing at scale.",
                "TECHNICAL SKILLS", "Python, Java, Kafka, Kubernetes, SQL",
